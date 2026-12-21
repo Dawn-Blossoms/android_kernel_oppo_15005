@@ -1375,7 +1375,7 @@ static void mdss_dsi_panel_bl_ctrl(struct mdss_panel_data *pdata,
 		break;
 	}
 #else /*VENDOR_EDIT*/
-	if (is_project(OPPO_14023) || is_project(OPPO_14045) || is_project(OPPO_14051)) {
+	if (is_project(OPPO_14023) || is_project(OPPO_14045) || is_project(OPPO_14051) || is_project(OPPO_15005)) {
         lm3630_bank_a_update_status(bl_level);
 	} else {
 #ifdef VENDOR_EDIT
