@@ -106,6 +106,22 @@
                 };
                //#endif
                /* OPPO 2014-10-24 John.Xu@Audio.Driver Add end */
+            
+		/* MXT Add for 15005_pcbVer=6 variant */
+		ti_lm3630_bl@38 {
+			compatible = "lm3630_bl";
+			reg = <0x38>;
+			ti,bank-a-ctrl = <0x04>;
+			ti,init-brt-led1 = <200>;
+			ti,init-brt-led2 = <0>;
+			ti,max-brt-led1 = <255>;
+			ti,max-brt-led2 = <0>;
+			ti,pwm-active = <0>;
+			ti,pwm-ctrl = <0>;
+			ti,pwm-period = <255>;
+			bl_i2c_1v8-supply = <&pm8916_l5>;
+			ti,bl-enable-gpio = <&msm_gpio 118 0>;
+		};
 	};
 
 	i2c@78b6000 { /* BLSP1 QUP2 */
