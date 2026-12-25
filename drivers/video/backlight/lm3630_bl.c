@@ -107,7 +107,7 @@ static int lm3630_chip_init(struct lm3630_chip_data *pchip)
 
 	/* bank control */
 	reg_val = ((pdata->bank_b_ctrl & 0x01) << 1) |
-			(pdata->bank_a_ctrl & 0x07)|0x18;//linear;
+			(pdata->bank_a_ctrl & 0x07)|0x10;//linear;
     pr_err("%s REG_CTRL:0x%x\n", __func__, reg_val);
 	ret = regmap_update_bits(pchip->regmap, REG_CTRL, 0x1F, reg_val);
 	if (ret < 0)
