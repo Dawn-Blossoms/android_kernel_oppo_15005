@@ -117,6 +117,12 @@ static int lm3630_chip_init(struct lm3630_chip_data *pchip)
 	if (ret < 0)
 		goto out;
 
+    /* set initial Boost&OVP, originally set by Official aboot */
+    pr_err("%s REG_BOOST:0x78\n", __func__);
+    ret = regmap_write(pchip->regmap, 0x02, 0x78);
+    if (ret < 0)
+        goto out;
+
     /* set initial current */
     pr_err("%s REG_MAX_A:20\n", __func__);
     ret = regmap_write(pchip->regmap, REG_MAXCU_A, 20);
